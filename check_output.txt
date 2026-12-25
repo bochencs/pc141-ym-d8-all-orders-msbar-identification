@@ -1,0 +1,12 @@
+=== YM-D8 (PC-141) Self-Contained Verification Suite ===
+[PASS] Suite 1 (Forest bijection & 1PI bridges): 240 connected pseudographs, 3384 graph-family pairs, 8605 histories, 49348 marked histories, 448 bridge checks verified.
+[PASS] Suite 2 (1-loop TRACE & EPSILON): 6 transverse configs verified; S_D - S_P = -7/2 C_A L (2-pt shift -21), (1+eps)S_P shift = +3/2 C_A L.
+[PASS] Suite 3 (1-loop WARD, REDUNDANT & tr(F^2)/beta_0): gluon=25/12, ghost=1/12, c_A+c_B=0, -(c_A+c_S)=11/3=beta_0/C_A, mix=-11/9, lift=-11/18.
+[PASS] Suite 4 (Free Maxwell, Chiral, D-dim derivative lift -z/6 & OUTPUT): 4-axis contractions (48,0,-2S,-8S), 12 chiral checks, exact -z/6 polynomial identity, scheme-X cancellation 26/9 + 0 + 11/18 - 7/2 = 0, unit channel -352.
+[PASS] Suite 5 (1-loop MARKED ghost projection): 1458 6D momentum tests, pole=-3/2, shift=-1, 3-way value=1.656092761310541109398437 (err=6.29e-26).
+[PASS] Suite 6 (2-loop 3-overlapping-bubble SUNSET, pure stdlib exact Fraction): 15 Wick pairings -> N_D(0,y)=(D-1)^2(D+2)(3D-5)(1+y)/3, pole 63/8 - 63/8 = 0, T_a(0) finite = -257/48 - (63/8)(ell - log 3); first-principles D-dim FT tensor T_infty(p): M=(1/3)P-(1/48)Q, fin=(-83/48)P+(3/32)Q (P=p^2 delta, Q=p p).
+[PASS] Suite 7 (PROBES harmonic jet identity & reflected positivity): d(i_x F)=(j+2)F & Delta(x^i_x F - (1/2)|x|^2 F)=0 verified for deg 1 & 2 Maxwell 2-forms; G_4(0)=diag(48,3)>0 (det=144).
+[PASS] Suite 8 (Manifest, Lean audit & Observable table): 39 pinned upstream files verified, 2896 Lean 4.35.0 lines (0 sorry), named observable table identities consistent.
+[PASS] Suite 9 (6 negative/tamper controls): omitted Z_h^-1 (-28!=0), wrong sunset trace (+25/8!=0), (1+eps)S_P (+3/2!=0), 2-of-3 bubbles pole (+21/8!=0), overlapping forest mismatch (10!=7), tampered ghost color (>0.8).
+[SKIP] Suite 10 (Optional SymPy cross-check): sympy not installed; pure-stdlib suites 1-9 passed.
+=== ALL REQUIRED SUITES (1-9) PASSED WITH 0 FAILURES ===

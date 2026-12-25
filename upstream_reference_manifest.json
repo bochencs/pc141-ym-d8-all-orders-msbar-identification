@@ -1,0 +1,643 @@
+{
+  "description": "Pinned upstream source digest and public declaration locator manifest for YM-D8.",
+  "upstream_repositories": {
+    "november_submission": {
+      "repo": "yang-mills-group/OpenAI-YM-20261104",
+      "commit": "c1bb5a5566b2bad9d593980d470439f815895317",
+      "base_dir": "lean",
+      "files": [
+        {
+          "relative_path": "YM/MS/KoszulAllocate.lean",
+          "sha256": "a2adc5d153c35e7f703e15c89b1774c4c58a6678abbcd405acaa142c6adc13d4",
+          "bytes": 3083,
+          "lines": 61,
+          "symbols": {
+            "scatter": {
+              "line": 23,
+              "decl": "def scatter (p : Sector A) : Legs A\u2192 Shared A R\u2192 R"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/MS/Graphical/Lines.lean",
+          "sha256": "80442f9e8324d70d62c5d3620a74977ffb3c7f5aa3c69261059208000c89db31",
+          "bytes": 2287,
+          "lines": 46,
+          "symbols": {
+            "bridgeTerm": {
+              "line": 22,
+              "decl": "def bridgeTerm (s : \u211d) (F H : Mob G) (u v : Legs (Shore G m)) : \u2102 :="
+            },
+            "bridging": {
+              "line": 29,
+              "decl": "def bridging (s : \u211d) (F H : Mob G) : Mob G := fun _ w =>"
+            },
+            "radialClose": {
+              "line": 37,
+              "decl": "def radialClose (U : Rip G) (z : \u2102) (y : \u211d) (F : Mob G) : Mob G :="
+            },
+            "closeForce": {
+              "line": 44,
+              "decl": "def closeForce (V : Flats G) : Flats G := V.sum fun i f =>"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/MS/Graphical/Block.lean",
+          "sha256": "1239b041f25f3b4fef67f6b057d3995a041c8d6f4b9d9ce035e84526addb5341",
+          "bytes": 1751,
+          "lines": 37,
+          "symbols": {
+            "integrateShell": {
+              "line": 16,
+              "decl": "def integrateShell (h : \u2115) (V : Flats G) : Flats G :="
+            },
+            "selectCT": {
+              "line": 24,
+              "decl": "def selectCT (h : \u2115) (X : Flats G) : Coat G :="
+            },
+            "integrateRen": {
+              "line": 33,
+              "decl": "def integrateRen (h : \u2115) (V : Flats G) : SectorFamily G :="
+            }
+          }
+        },
+        {
+          "relative_path": "YM/MS/Graphical/Diagram.lean",
+          "sha256": "415f70bca27c8d4590fb33bcf4af02ed022aac9df0272b34acc637b11c16d369",
+          "bytes": 2186,
+          "lines": 44,
+          "symbols": {
+            "evaluate": {
+              "line": 34,
+              "decl": "def evaluate (G : Gauge) (a : \u2115 \u2192 Mob G) (h : \u2115) : Diagram \u2192 Bool \u2192 SectorFamily G"
+            },
+            "fee": {
+              "line": 29,
+              "decl": "def fee (b : Bool) : \u2102 := if b then 2\u207b\u00b9 else 1"
+            },
+            "bulk": {
+              "line": 24,
+              "mention": "/-- For running either the bulk or arbitrary-mark interpretation."
+            }
+          }
+        },
+        {
+          "relative_path": "YM/MS/Graphical/Leading.lean",
+          "sha256": "1c7dc78c1c202a077c432980ab367f34030d49fcfd173cf7a888c439e745207d",
+          "bytes": 630,
+          "lines": 15,
+          "symbols": {
+            "sectorMark": {
+              "line": 11,
+              "decl": "def sectorMark (G : Gauge) (h : \u2115) (a : \u2115 \u2192 Mob G) (n : \u2115) : Flats G := allPages h a (insertions h n) false"
+            }
+          }
+        },
+        {
+          "relative_path": "YangMills/WilsonProof/NativeSupport/YM/MS/Graphical/Leading.lean",
+          "sha256": "0c22717267d8f21f0b43715fa266a38a5edfd48e3e33445deb1cf122f5a7cfed",
+          "bytes": 8402,
+          "lines": 154,
+          "symbols": {
+            "bulkCT": {
+              "line": 84,
+              "decl": "def bulkCT (n : \u2115) := allCT 4 (0:\u2115\u2192 Mob G) (ambient n) true"
+            },
+            "sectorCT": {
+              "line": 115,
+              "decl": "def sectorCT (h : \u2115) (a : \u2115 \u2192 Mob G) (n : \u2115) : Coat G := allCT h a (insertions h n) false"
+            },
+            "contracted": {
+              "line": 132,
+              "decl": "theorem contracted (a : \u2115 \u2192 Mob G) (hp : \u2200 i, VertexOK false h (a i)) :"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/MS/Graphical/ManyRoot.lean",
+          "sha256": "0ac872044869e0a30212af61bf9d6f025599baf38150bc7012dc47efd33fa472",
+          "bytes": 1897,
+          "lines": 39,
+          "symbols": {
+            "Population": {
+              "line": 12,
+              "decl": "structure Population (G : Gauge) (I : Type) where"
+            },
+            "links": {
+              "line": 29,
+              "decl": "def links (side : \u2115\u2192Schedule G) (T : Packets G I) (s : Finset I) (n : \u2115) :="
+            }
+          }
+        },
+        {
+          "relative_path": "YM/MS/Graphical/Panels.lean",
+          "sha256": "2c1c57b0334c9dfbd7946fbbdb0988f0dfab900e0166eda72949ac45a95c971f",
+          "bytes": 1192,
+          "lines": 31,
+          "symbols": {
+            "regularPart": {
+              "line": 27,
+              "mention": "def irRemoved (x : I\u2192Tone.QP) (s : Finset I) (k : \u2115): \u2102 := limUnder atTop (fun t:\u211d=> regularPart (Population.clusters (a"
+            },
+            "irRemoved": {
+              "line": 27,
+              "decl": "def irRemoved (x : I\u2192Tone.QP) (s : Finset I) (k : \u2115): \u2102 := limUnder atTop (fun t:\u211d=> regularPart (Population.clusters (a"
+            },
+            "fullGraph": {
+              "line": 29,
+              "decl": "def fullGraph (x : I\u2192Tone.QP) := Puff.Mom.bouquet (irRemoved X u y x)"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/MS/Graphical/Sector.lean",
+          "sha256": "45912f2d4233ab1383d02087dd86e75ba6b791687db077166a97c2dbe841931c",
+          "bytes": 1512,
+          "lines": 29,
+          "symbols": {
+            "scalingShell": {
+              "line": 16,
+              "decl": "def scalingShell (x : \u2102) (F : Mob G) (t : \u211d) : Mob G :="
+            },
+            "analyticTail": {
+              "line": 20,
+              "decl": "def analyticTail (k : \u2115) (x : \u2102) (cut : \u211d) (F : Mob G) : Mob G :="
+            },
+            "cutIntegral": {
+              "line": 22,
+              "decl": "def cutIntegral (loops h : \u2115) (s cut : \u211d) (z : \u2102) (F : Mob G) : Mob G := fun m w =>"
+            },
+            "scaleIntegral": {
+              "line": 27,
+              "decl": "def scaleIntegral (loops h : \u2115) (s : \u211d) (z : \u2102) (F : Mob G) : Mob G := fun m w =>"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/MS/Graphical/IntegratePins.lean",
+          "sha256": "39c0cc2b6c60f6c5fd3a79d64f4de80a75cf791261adfba3ff799336f1b03415",
+          "bytes": 629,
+          "lines": 15,
+          "symbols": {
+            "integratePins": {
+              "line": 14,
+              "decl": "def integratePins (F : Schedule G) : Schedule G := fun t z=> mend (fun x=> F x z) t"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/MS/Arts/Tall.lean",
+          "sha256": "43c927f7e02e333e39f8b1d7e1c8d608169295769fea2359de70ce5a0c15ec01",
+          "bytes": 846,
+          "lines": 15,
+          "symbols": {
+            "Wtr": {
+              "line": 14,
+              "decl": "def Wtr (z:\u2102)(U:Rip G)(F: Mob G)(x:SectorP m): Rack G m:= trc (U m) x (F m)+(2*(z-m)) \u2022 yeast U F x -- check scalar pars"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/MS/Arts/Par.lean",
+          "sha256": "3fd01d7b03588ba6417a860b8a5cb31ef7ae39687181fb02d20a9b5a37710652",
+          "bytes": 1145,
+          "lines": 22,
+          "symbols": {
+            "Zed": {
+              "line": 9,
+              "decl": "abbrev Zed (n:\u2115): \u2115:= 4+2*n"
+            },
+            "L": {
+              "line": 10,
+              "decl": "abbrev L (n:\u2115):= Fin (Zed n)"
+            },
+            "SectorP": {
+              "line": 11,
+              "decl": "abbrev SectorP (n:\u2115):= Momentum (L n)"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/MS/Arc/Leaves.lean",
+          "sha256": "3493990f63b1f34e010162daae85ca7bfb2bdd47030bf17357459406aabb4b43",
+          "bytes": 492,
+          "lines": 14,
+          "symbols": {
+            "chop": {
+              "line": 13,
+              "decl": "def chop (f:Tree E F): Tree E F:= fun p=> \u222b t:\u211d in 0..1, d (d f) (t*p.1,p.2)"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/MS/Arc/Pumps.lean",
+          "sha256": "18bb8aeeeb8d10b53efc21786064f611ff223d614c738e04887572a21d381a1e",
+          "bytes": 806,
+          "lines": 14,
+          "symbols": {
+            "gage": {
+              "line": 11,
+              "decl": "def gage (m:\u2115): \u211d:= \u03c0\u207b\u00b9^m *2*(-(2:\u211d)\u207b\u00b9)^(m+1)"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/MS/Hem/Choose.lean",
+          "sha256": "4e9b2162b32b614a334c94d2c663655160e6c1c24204f1918dde4d159b5b0906",
+          "bytes": 186,
+          "lines": 6,
+          "symbols": {
+            "vamp": {
+              "line": 5,
+              "decl": "def vamp (z:\u2102)(h \u2113:\u2115): \u2102:= -(h:\u2102)+toll z \u2113"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/MS/Hem/Aryl.lean",
+          "sha256": "d307708543027bfd645801b92cd34e66bb151d0fc2d0c2c9385bca72f26fd6ab",
+          "bytes": 348,
+          "lines": 12,
+          "symbols": {
+            "Tad": {
+              "line": 11,
+              "decl": "def Tad (F:Mob G)(e:\u2115): Mob G:= fun _=> Plane.skin wfield e (F _)"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/MS/Motif/Receipt.lean",
+          "sha256": "c34dcf6373f04689d1458a7ee57f63cf810ff8de1a1c3a5068d84360d23dc151",
+          "bytes": 1123,
+          "lines": 23,
+          "symbols": {
+            "top3": {
+              "line": 14,
+              "decl": "def top3 (G:Gauge)(n:\u2115): Rack G n:= (-(1/4):\u2102) \u2022 \u2211 i:Arts.L n,\u2211 j:Arts.L n,(sume (G:=G) (F\u2080 i j) ( quill i j )+sume ( qu"
+            },
+            "top4": {
+              "line": 15,
+              "decl": "def top4 (G:Gauge)(n:\u2115): Rack G n:= (-(1/4):\u2102) \u2022 \u2211 i:Arts.L n,\u2211 j:Arts.L n, sume ( G:=G) (quill i j) ( quill i j )"
+            },
+            "blazeV": {
+              "line": 16,
+              "decl": "def blazeV (G:Gauge)(n:\u2115): Chan G n\u2192 Rack G n"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/MS/Motif/Pulp.lean",
+          "sha256": "82fe44a6617b4ca2192cec726bf2fde8fde1eb977d6bcb32de7ea1ee29c9a256",
+          "bytes": 3207,
+          "lines": 41,
+          "symbols": {
+            "axisP": {
+              "line": 12,
+              "decl": "abbrev axisP (a:Arts.L n) : Mield G n\u2192\u2097[\u2102] Mield G n:= forge (rowP a)"
+            },
+            "jaw": {
+              "line": 16,
+              "mention": "def convoke (z:\u2102)(a:Arts.L n) : Mield G n\u2192\u2097[\u2102] Mield G n:= axisP a+ z \u2022 jaw G n ( A n G a )"
+            },
+            "cur": {
+              "line": 18,
+              "decl": "def cur (z:\u2102)(a b:Arts.L n): Mield G n:= F\u2080 a b+ z \u2022 jaw G n ( A n G a ) ( A n G b )"
+            },
+            "convoke": {
+              "line": 16,
+              "decl": "def convoke (z:\u2102)(a:Arts.L n) : Mield G n\u2192\u2097[\u2102] Mield G n:= axisP a+ z \u2022 jaw G n ( A n G a )"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/MS/Theater/DataK.lean",
+          "sha256": "d6ae4e9153684e35b4f69bf4ebd480de3b166392cac2c515cd2391267d9877a8",
+          "bytes": 4249,
+          "lines": 42,
+          "symbols": {
+            "Film0": {
+              "line": 12,
+              "decl": "abbrev Film0 (G:Gauge)(h r:\u2115): Submodule \u211d ( Pol G ):= ( Allowed G h r ).comap (( orbit G ).restrictScalars \u211d) \u2293 ( charg"
+            },
+            "Staff": {
+              "line": 29,
+              "decl": "def Staff: B.carries h r\u2192\u2097[\u211d] IvSpace G h r:= ( stageM G h r ).rangeRestrict \u2218\u2097 V\u03ba"
+            },
+            "Studio": {
+              "line": 37,
+              "decl": "def Studio (h r:\u2115): \u21a5( B.carries h r )\u2243\u2097[\u211d] IvSpace G h r:= LinearEquiv.ofBijective ( Staff h r B ) \u27e8LinearMap.ker_eq_bo"
+            },
+            "Resume": {
+              "line": 25,
+              "decl": "def Resume (h r:\u2115): B.carries ( h:\u2124 ) r \u2192\u2097[\u211d] Film0 G h r:= ( craftK G h r ).symm.toLinearMap \u2218\u2097 Submodule.inclusion B.l"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/FVA2/Press/Deck.lean",
+          "sha256": "86f11c7ad190731a15945a194cfa2b06b20eb2402e656055b9b7c812d744eb4d",
+          "bytes": 4779,
+          "lines": 58,
+          "symbols": {
+            "portDeck": {
+              "line": 50,
+              "decl": "def portDeck (G:Gauge): Deck G:= let B':= Classical.choice (Deck.setting G)"
+            },
+            "refineF": {
+              "line": 26,
+              "decl": "def refineF (G:Gauge)(w r:\u2115) : Film0 G w r\u2192\u2097[\u211d] Film0 G w r:="
+            },
+            "born": {
+              "line": 38,
+              "decl": "def born (G:Gauge) (w r:\u2115):= LinearMap.range (((Allowed G w r).subtype \u2218\u2097 over0 G w r) \u2218\u2097 refineF G w r)"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/FVA2/Position/Echo.lean",
+          "sha256": "6a6fa172b8671e1f6baf75a4e10b2e64e122632b43dfb192327d9f84fbff1887",
+          "bytes": 5930,
+          "lines": 74,
+          "symbols": {
+            "graft": {
+              "line": 18,
+              "decl": "def graft (z:\u2102)(a b:Axis)(x:E4): \u2115\u2192 Mield G m"
+            },
+            "Ray": {
+              "line": 27,
+              "decl": "abbrev Ray (G:Gauge)(m n:\u2115)(z:\u2102)(a:Axis) (x:E4): Mield G m:= (slotDen n)\u207b\u00b9 \u2022 \u2211 i:Axis,x i \u2022 graft z i a x n"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/FVA2/Position/Browse.lean",
+          "sha256": "536d0d9b2802d829ba3e512db2a63821cc21116e7cd10d8dec428dc5de688ef1",
+          "bytes": 9763,
+          "lines": 90,
+          "symbols": {
+            "seed": {
+              "line": 50,
+              "decl": "def seed (G:Gauge) : Pol G\u2192\u2097[\u2102] Seed G where"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/FVA2/Position/Table.lean",
+          "sha256": "c295521d5412675d18a077796afeced95a799872804fed28b5d23260c74770fe",
+          "bytes": 6571,
+          "lines": 64,
+          "symbols": {
+            "priceR": {
+              "line": 58,
+              "decl": "lemma priceR (x:Film0 G h n): value _ z (invoice G h n x)=seed G x.val z:= congr_fun (presentQ x).choose_spec z"
+            },
+            "Plot": {
+              "line": 61,
+              "decl": "def Plot (V:Deck G): Booked V where"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/FVA2/Extras/Result.lean",
+          "sha256": "ba207f57eefddb329ea03f4308253521095a32788b076a6fe6d3509560ded974",
+          "bytes": 4116,
+          "lines": 49,
+          "symbols": {
+            "installs": {
+              "line": 38,
+              "decl": "lemma installs (hc:Trill (pulseX G) U)(hh:Schema false 0 d ( gloss U )) (Y Q) (hp:comet d 0 M.bulk (gloss U) Y Q) : \u2203 p,"
+            },
+            "certified_reduction": {
+              "line": 40,
+              "decl": "theorem certified_reduction (hc:Trill (pulseX G) U)(hp:Schema false 0 d ( gloss U )): \u2203 p Y Q, Determined d U M a p Y Q:"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/FVA2/Extras/Report.lean",
+          "sha256": "8cb29120e5543e22a3965349148b6a2a48e33ff37b4f6b6eb6b70d10059b0611",
+          "bytes": 3805,
+          "lines": 48,
+          "symbols": {
+            "Says": {
+              "line": 18,
+              "decl": "abbrev Says (a:\u211d)(M:MS_Data G K)(p:T (Package B h)) (X:T (localX G)): Prop:="
+            }
+          }
+        },
+        {
+          "relative_path": "YM/FVA2/Extras/Proj.lean",
+          "sha256": "f42f975ce95fbb5565933681d95fb7934fbe496b79befdce54502982cb07f713",
+          "bytes": 5568,
+          "lines": 53,
+          "symbols": {
+            "scoreK": {
+              "line": 26,
+              "decl": "lemma scoreK : Teams (Tide.frameF Unit a) M Q x ( score a M x Q ):= by"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/FVA2/Extras/Theater.lean",
+          "sha256": "2001d02cd341b667c9f89f7ba45140cd4a01c96dabbfcec91c0832db02e9ee7b",
+          "bytes": 3124,
+          "lines": 42,
+          "symbols": {
+            "evaluate_full": {
+              "line": 40,
+              "decl": "lemma evaluate_full (i:I)(s:Finset W)(n:\u2115): Tendsto (fun t:\u211d=> Puff.Mom.bouquet ( fun k j=> X k j i t [] ) s n) atTop (\ud835\udcdd"
+            }
+          }
+        },
+        {
+          "relative_path": "YM/XSpace/OnShell.lean",
+          "sha256": "d2bb1b657c60c80581c40b2e8cbdfe2ac690efa11efd274e19cb44684dbc1a50",
+          "bytes": 6681,
+          "lines": 85,
+          "symbols": {
+            "solve": {
+              "line": 25,
+              "decl": "def solve : Taylor G j \u2192\u2097[\u211d] Shell G j:= ((Fintype.card Signed : \u211d)\u207b\u00b9) \u2022 \u2211 s:Signed, legmap G j s"
+            },
+            "lifting": {
+              "line": 42,
+              "decl": "def lifting : WickPol G \u2192\u2090[\u2102] Labels.Pol G:= aeval fun i : Maxwell.Slot G =>"
+            }
+          }
+        },
+        {
+          "relative_path": "YangMills/PerturbativeMatching.lean",
+          "sha256": "651df8a1d59699550a7352e893082d57daae299e8d61ab7c60f84c37291e68ec",
+          "bytes": 3160,
+          "lines": 61,
+          "symbols": {
+            "MatchedRun": {
+              "line": 44,
+              "decl": "structure MatchedRun (run : Wilson.Construction g) where"
+            }
+          }
+        },
+        {
+          "relative_path": "YangMills/PerturbativeMatching/GraphCoefficients.lean",
+          "sha256": "51c7275566f0b075bfaf1c28c74e8e5e134f55405fb24c533c43c961b8f3114a",
+          "bytes": 2303,
+          "lines": 51,
+          "symbols": {
+            "msbarCorrelationForm": {
+              "line": 19,
+              "decl": "def msbarCorrelationForm {n : \u2115} (G : Gauge) (grade : \u2115) (x : Points n) (k : \u2115) :"
+            },
+            "graphCorrelation": {
+              "line": 43,
+              "decl": "def graphCorrelation (g : GaugeGroup) :"
+            }
+          }
+        },
+        {
+          "relative_path": "YangMills/PerturbativeMatching/Calibration.lean",
+          "sha256": "5b42de5dadd816459f835eb213e12457a6c025289ab268c36e9254735dca71e0",
+          "bytes": 4885,
+          "lines": 98,
+          "symbols": {
+            "groupMenu": {
+              "line": 60,
+              "decl": "def groupMenu (g : GaugeGroup) : Option (MSbar.PositionPrescription (maxwellReference g)) :="
+            }
+          }
+        },
+        {
+          "relative_path": "YangMills/PerturbativeMatching/WardIdentities.lean",
+          "sha256": "e232114b3c89bfbbe7c74dc90e500a81b7bfcf33fa6162c11e4a780d19940af5",
+          "bytes": 3055,
+          "lines": 58,
+          "symbols": {
+            "Stress": {
+              "line": 2,
+              "mention": "import YangMills.StressTensor"
+            },
+            "Ward": {
+              "line": 9,
+              "mention": "namespace YangMills.Matching.WardStress"
+            }
+          }
+        },
+        {
+          "relative_path": "YangMills/StressTensor.lean",
+          "sha256": "ec5830f3da40d32d13cacf3b2fd2abf85cbd6d694a0e998f5e734964e2036bdd",
+          "bytes": 5042,
+          "lines": 94,
+          "symbols": {
+            "Window": {
+              "line": 30,
+              "decl": "def Window {n : \u2115} (x : Points (n + 1)) (\u03c7 : Spacetime \u2192 \u211d) : Prop :="
+            }
+          }
+        }
+      ]
+    },
+    "review_checks": {
+      "repo": "yang-mills-group/submissions",
+      "commit": "923ac56b962c3981c9068f0b47ef47eb6ae3e9d7",
+      "base_dir": "reviews/openai-20261104/checks",
+      "files": [
+        {
+          "relative_path": "FormalConversion.lean",
+          "sha256": "3b8e10d527240493ccc2f981d735077fe80647c73fd7cb8aa37e890baedf5bfb",
+          "bytes": 4687,
+          "lines": 98,
+          "symbols": {
+            "Conversion": {
+              "line": 41,
+              "decl": "structure Conversion (B : Maxwell.Reference g) where"
+            },
+            "couplingPower": {
+              "line": 67,
+              "decl": "def couplingPower (f : \u2115 \u2192 \u211d) : \u2115 \u2192 \u2115 \u2192 \u211d"
+            },
+            "correlation": {
+              "line": 81,
+              "decl": "def correlation (M : MSbar.Coefficients B) {n : \u2115} (k : \u2115)"
+            },
+            "ope": {
+              "line": 90,
+              "decl": "def ope (M : MSbar.Coefficients B) {n : \u2115} (h k : \u2115)"
+            },
+            "oneLoopBeta": {
+              "line": 15,
+              "decl": "def oneLoopBeta (B : Maxwell.Reference g) : \u211d :="
+            }
+          }
+        },
+        {
+          "relative_path": "MSConversion.lean",
+          "sha256": "a6fc8a9e853f7e01722ee0d7fc2581c29eb664cb2aae8955fc48feedade9177e",
+          "bytes": 6669,
+          "lines": 141,
+          "symbols": {
+            "ConversionValid": {
+              "line": 90,
+              "decl": "structure ConversionValid (M : Coefficients B) (P : PositionPrescription B)"
+            }
+          }
+        },
+        {
+          "relative_path": "MSPositionFrame.lean",
+          "sha256": "851d3aae26c01b571574f86a16757849ee13eb53549f3d4d50699701d41bf4f8",
+          "bytes": 6431,
+          "lines": 133,
+          "symbols": {
+            "framePrefix": {
+              "line": 40,
+              "decl": "def framePrefix (M : Coefficients B) (P : PositionPrescription B) (d : \u2115) :"
+            },
+            "rawFrame": {
+              "line": 49,
+              "decl": "def rawFrame (M : Coefficients B) (P : PositionPrescription B) (d k : \u2115) : EndAt B d :="
+            }
+          }
+        },
+        {
+          "relative_path": "MSPositionPrescription.lean",
+          "sha256": "d7ff9cfcae2cc4af809ba1a48c791bf19e3ee1e36d9577a2bf937f080d88e282",
+          "bytes": 1338,
+          "lines": 32,
+          "symbols": {
+            "nominatedMenu": {
+              "line": 28,
+              "decl": "noncomputable def nominatedMenu {B : Maxwell.Reference g}"
+            }
+          }
+        },
+        {
+          "relative_path": "MSPositionScreens.lean",
+          "sha256": "d4f0e46ae11499b2e20945dd21d9e5b916c926bdf8a0922016d67dda92f52ec1",
+          "bytes": 4391,
+          "lines": 89,
+          "symbols": {
+            "Screen": {
+              "line": 54,
+              "decl": "structure Screen (B : Maxwell.Reference g) (d : \u2115) where"
+            }
+          }
+        },
+        {
+          "relative_path": "MSOrdinaryOPE.lean",
+          "sha256": "13cf61e51fb2d62d5b8a3ae118418089d75b380e9b3bad3d4a312dd0ad619dd1",
+          "bytes": 5391,
+          "lines": 100,
+          "symbols": {
+            "Valid": {
+              "line": 69,
+              "decl": "structure Valid (A : Correlation B) (O : OPE B) : Prop where"
+            },
+            "OPE": {
+              "line": 18,
+              "decl": "abbrev OPE := (n h k : \u2115) \u2192 (Fin n \u2192 Label B) \u2192 Points n \u2192 B.sector h"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+name = "YMD8"
+version = "0.1.0"
+defaultTargets = ["YMD8"]
+
+[[lean_lib]]
+name = "YMD8"
+leanOptions = { warningAsError = true }

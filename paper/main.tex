@@ -1,0 +1,284 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdfinfo={
+    Title={},
+    Author={},
+    Subject={},
+    Creator={},
+    Producer={}
+  }
+}
+\urlstyle{tt}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\MSbar}{\overline{\mathrm{MS}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\id}[1]{{\small\nolinkurl{#1}}}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{\textbf{Conventional Landau-Gauge \texorpdfstring{$\MSbar$}{MS-bar} Finite-Probe OPE Positivity, Conditional Scheme-\texorpdfstring{$X$}{X} Lift Invariance, Pseudograph Forest Bijection, and Two-Loop Benchmarks}\\[4pt]
+\large Partial Result Toward OpenPhysics Commons \id{PC-141}, Roadmap Node \id{YM-D8}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish a self-contained partial result toward roadmap node \id{YM-D8} (\emph{Identify the submitted perturbative reference with conventional $\MSbar$}) of OpenPhysics Commons \id{PC-141} (\emph{Yang--Mills existence and mass gap}) for four-dimensional pure Euclidean Yang--Mills theory with a compact simple gauge group $G$.
+
+\textbf{Scope note and withdrawn claim.} The former Theorem~1---claiming raw incidence-graph equality $C^{\mathrm{inc}}_{n,k} = C^{\mathrm{sub}}_{n,k}$ between our proper-time conventional Landau-gauge $\MSbar$ prescription and the finite-cutoff transverse propagator \id{City.L0} in \id{YM/MS/City/Lines.lean} (with \id{YM/MS/Landau.lean}) of \id{OpenAI-YM-20261104} (commit \id{c1bb5a5566b2bad9d593980d470439f815895317})---together with all downstream claims depending on it (including $O^{\mathrm{inc}}_{n,h,k} = O^{\mathrm{sub}}_{n,h,k}$, transfer of \id{YM-D16} \id{MatchedRun} remainders onto $(C^{\mathrm{inc},X}, O^{\mathrm{inc},X})$, and complete resolution of \id{YM-D8}) is \emph{withdrawn}. In \id{c1bb5a55}, \id{City.L0} puts $1 - (1+u)e^{-u}$ on the entire transverse propagator, whereas cutting off the proper-time formula of Section~\ref{sec:ref} puts $1 - e^{-u}$ on the $\delta_{MN}$ part; bridging \id{City.L0} to conventional unbounded Landau-gauge $\MSbar$ remains open.
+
+We establish four self-contained theorems: (1)~a machine-checked combinatorial bijection on finite connected pseudographs between marked deletion hierarchies and disjoint connected subgraph families (\id{graft_split}, \id{split_graft} in \id{ForestBijection.lean}), paired with analytic proper-time Mellin continuation, BPHZ forest equivalence, 1PR bridge vanishing, and $O(R^{-2}(\log R)^L)$ infrared cutoff decay for our independent prescription; (2)~unconditional strict positivity of the free reflected two-point matrix $G_w(0)$ via a universal harmonic jet identity (\id{probes_harmonic_cancellation}), constructive Mellin-residue conventional OPE $O^{\mathrm{inc}}_{n,h,k}$, and unique formal calibration into scheme $X$; (3)~unconditional all-orders formal power-series scheme-$X$ cancellation \emph{given} a formal mixing series $(c, T)$ (\id{SchemeXConversion.lean}), \emph{conditional} all-orders covariant lift invariance under the explicit assumptions \id{Trill}, \id{Schema}, and \id{comet} of \texttt{YM/FVA2/\allowbreak Extras/\allowbreak Result.lean:\allowbreak installs} (plus raw reference identification), and \emph{unconditional} one-loop Feynman-rule lift invariance; and (4)~first-principles one-loop and two-loop conventional Landau-gauge $\MSbar$ benchmarks, including a first-principles $D$-dimensional 4-gluon contraction and position-space-to-momentum Fourier--Laurent derivation of the two-loop sunset tensor $T_\infty(p) = L^2[2M\log(p^2/\bar\mu^2) - \frac{83}{48}P + \frac{3}{32}Q]$, $M = \frac{1}{3}P - \frac{1}{48}Q$, with $P_{\mu\nu} = p^2\delta_{\mu\nu}$ and $Q_{\mu\nu} = p_\mu p_\nu$.
+\end{abstract}
+
+\section{Context, Explicit Scope Boundary, and Main Theorems}
+
+\subsection{Context and Scope Boundary on \texorpdfstring{\texttt{YM-D8}}{YM-D8}}
+
+The pinned November 2026 Lean submission (\id{OpenAI-YM-20261104}, commit \id{c1bb5a55}) and the 25 November 2026 working assessment (commit \id{923ac56b}) highlight roadmap node \id{YM-D8}: relating conventional Landau-gauge $\MSbar$ perturbation theory and its scheme-$X$ conversion (\id{FormalConversion.lean}, \id{MSConversion.lean}, \id{MSPositionFrame.lean}) to the submitted perturbative reference (\id{City.L0} in \id{YM/MS/City/Lines.lean} and \id{YM/MS/Landau.lean}). Prior \id{PC-141} submissions \texttt{\#4998}, \texttt{\#4435}, \texttt{\#4275}, and \texttt{\#4807} computed one-loop four-leg ghost-box diagrams (\id{YM-D12}).
+
+Because \id{City.L0} multiplies the full transverse tensor $\delta_{MN} - k_M k_N/k^2$ by $1 - (1+u)e^{-u}$ whereas cutting off the proper-time integral $\int_0^{R^2} (\delta_{MN} - t_e k_M k_N)e^{-t_e k^2}\,dt_e$ puts $1 - e^{-u}$ on $\delta_{MN}$, raw evaluator equality $C^{\mathrm{inc}} = C^{\mathrm{sub}}$ is \emph{not} proved here and \id{YM-D8} remains open. Instead, we establish self-contained conventional Landau-gauge $\MSbar$, combinatorial-forest, formal scheme-$X$ conversion, and one-/two-loop benchmark results with an explicit conditional and Lean-verification boundary (Table~\ref{tab:boundary}).
+
+\subsection{Conventions}
+
+Let $G$ be a compact simple Lie group with Lie algebra $\g$, dimension $m_{\g} = \dim\g$, adjoint Casimir $C_A$ ($f^{acd}f^{bcd} = C_A\delta^{ab}$), and $S = \frac{1}{2} F^a_{\mu\nu}F^a_{\mu\nu}$. In Euclidean dimension $D = 4 + 2z = 4 - 2\epsilon$ ($z = -\epsilon$), the Landau-gauge propagators are
+\[
+D^{ab}_{MN}(k) = \delta^{ab}\,\frac{1}{k^2}\left(\delta_{MN} - \frac{k_M k_N}{k^2}\right),
+\qquad
+G^{ab}(k) = \frac{\delta^{ab}}{k^2},
+\]
+with $L = g^2/(16\pi^2)$ (in Theorem~\ref{thm:main4}(5), $T_a(0)$ and $T_\infty(p)$ absorb $C_A^2$ into $L^2$, and $T_\infty(p)$ is normalized per unit quartic color norm $\frac{3}{2}C_A^2$; full $C_A^2$ coefficients carry factor $\frac{3}{2}$), $\bar{\mu}^2 = 4\pi e^{-\gamma_E}\mu^2$, and $\ell = \log(\bar{\mu}^2 R^2) + \gamma_E$.
+
+\subsection{Four Main Theorems}
+
+\begin{theorem}[Combinatorial Pseudograph Forest Bijection and Proper-Time BPHZ Properties]\label{thm:main1}
+Let $G = (V, E)$ be an arbitrary finite connected pseudograph (allowing parallel edges and self-loops).
+\begin{enumerate}[leftmargin=*,nosep]
+\item \emph{(Machine-checked bijection.)} There is an explicit canonical two-sided bijection (\id{YMD8.Forest.DisjointFamily.graft_split}, \id{split_graft}):
+\begin{equation}\label{eq:bijection}
+\bigl\{(H, A) : H \in \cH(G),\; A \text{ a proper antichain in } H\bigr\}
+\;\xrightarrow{\;\sim\;}\;
+\bigsqcup_{\cF \in \cD(G)} \left(\cH(G/\cF) \times \prod_{\gamma \in \cF} \cH(\gamma)\right),
+\end{equation}
+and every bridge edge $e$ of $G$ remains a bridge in every subgraph $\gamma \subseteq G$ containing $e$ (\id{IsBridge.inherited_by_subgraph}).
+\item \emph{(Analytic proper-time properties for Section~\ref{sec:ref}.)} For our independent proper-time prescription, each deletion-hierarchy sector integral continues meromorphically in $z = (D-4)/2$ via $U_\Gamma(t) = (\prod_{\gamma \in H}\lambda_\gamma^{L(\gamma)})\,\widetilde{U}_H(u)$ ($\widetilde{U}_H \ge 1$), summing sector pole subtractions reproduces Zimmermann's 1PI forest formula (with 1PR bridge counterterms vanishing analytically via $U_\gamma = U_{\gamma_1}U_{\gamma_2}$), and removing a smooth upper proper-time cutoff $t_e \le R^2$ converges on separated points $x_i \neq x_j$ at rate $O(R^{-2}(\log R)^{L(\Gamma)})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Unconditional Free Reflected Positivity and Conventional Finite-Probe OPE]\label{thm:main2}
+For every scaling weight $w \ge 0$, let $V_w^{\mathrm{phys}}$ be the space of on-shell four-dimensional gauge-invariant curvature-jet monomials of weight $w$, and $G_w(0)$ the free reflected two-point matrix across $x_1 = 0$.
+\begin{enumerate}[leftmargin=*,nosep]
+\item For every homogeneous degree-$j$ closed and coclosed two-form $F$ on $\R^4$, $H(x) := x \wedge \iota_x F - \frac{1}{2}|x|^2 F$ satisfies $d(\iota_x F) = (j+2)F$ and $\Delta H = 0$ (\id{probes_harmonic_cancellation}). Hence $G_w(0)$ is strictly positive definite for every $w \ge 0$.
+\item Inverting $G_w(0)$ on a finite full-rank probe basis defines conventional Landau-gauge $\MSbar$ Mellin-residue OPE coefficients $O^{\mathrm{inc}}_{n,h,k}$ unconditionally for all $h, k \ge 0$, and fixes a unique formal scheme-$X$ conversion $\Phi = (g(g_X), Z(g_X))$ mapping $(C^{\mathrm{inc}}, O^{\mathrm{inc}}) \mapsto (C^{\mathrm{inc},X}, O^{\mathrm{inc},X})$ on separated points (with one-loop Ward cancellation $c_A + c_B = 0$; diagonal contact terms on $\Delta_n$ excluded).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Scheme-$X$ Lift-Change Algebra and Conditional Lift Invariance]\label{thm:main3}
+\begin{enumerate}[leftmargin=*,nosep]
+\item \emph{(Unconditional formal power-series cancellation; \id{SchemeXConversion.lean}.)} Given any two perturbative expansions $(C, O)$ and $(C', O')$ related by formal series $c(g) = g + O(g^3)$ and $T_d(g) = \mathrm{id} + O(g^2)$, recalibrating $(\alpha, Z)$ by composition with $(c^{-1}, T_d^{-1})$ gives $C^{\prime X}_{n,k} = C^X_{n,k}$ and $O^{\prime X}_{n,h,k} = O^X_{n,h,k}$ for all $n, h, k$ (\texttt{schemeX\_\allowbreak correlation\_\allowbreak invariant}, \texttt{schemeX\_\allowbreak ope\_\allowbreak invariant}), whereas omitting the output inverse $Z_h^{-1}$ produces order-2 error $-T_{h,2}\circ O_{n,h,0}$ (\texttt{omitted\_\allowbreak output\_\allowbreak inverse\_\allowbreak order2}).
+\item \emph{(Conditional all-orders lift invariance via \id{installs}.)} \textbf{Assuming} that a perturbed dimensional vertex specification $U$ satisfies the explicit hypotheses \texttt{Trill}, \texttt{Schema}, and \texttt{comet} (\texttt{hc}, \texttt{hh}, and \texttt{hp} in Section~\ref{sec:lifts}) required by \texttt{YM/FVA2/\allowbreak Extras/\allowbreak Result.lean:\allowbreak installs} (and assuming raw reference identification when passing to conventional Landau-gauge $\MSbar$), \id{installs} yields formal series $(c, T)$ to which Part~1 applies.
+\item \emph{(Unconditional one-loop lift invariance.)} At one loop ($k = 1$) in conventional Landau-gauge $\MSbar$, exact scheme-$X$ invariance for $S_D - S_P$ ($-\frac{7}{2}C_A L$), $(1+\epsilon)S_P$ ($+\frac{3}{2}C_A L$), projected derivative lifts ($-\frac{11}{18}C_A L$), and the composite OPE $B(re_1)D_1(0) \to S(0)$ ($\frac{26}{9} + 0 + \frac{11}{18} - \frac{7}{2} = 0$) holds unconditionally from Feynman rules without invoking \id{installs}.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Certified One-Loop and Two-Loop Conventional Landau-Gauge $\MSbar$ Benchmarks]\label{thm:main4}
+Computed directly from Landau-gauge Feynman rules in $D = 4 + 2z$, unconditionally:
+\begin{enumerate}[leftmargin=*,nosep]
+\item \textbf{Separated $\tr F^2$ two-point function and $\beta_0$:} Free normalization $F_0(x) = 48 m_{\g}/(\pi^4 |x|^8)$; one-loop residues $(r_{\mathrm{gluon}}, r_{\mathrm{ghost}}) = (\frac{25}{12}, \frac{1}{12})$ give $c_A = -\frac{13}{6}C_A$, $c_S = -\frac{3}{2}C_A$, and $-(c_A + c_S) = \frac{11}{3}C_A = \beta_0 = -\gamma_{F^2}^{(1)}$; $S_D - S_P = -\frac{7}{2}C_A L\, S + \text{red.}$ shifts raw $\langle SS\rangle_{\mathrm{conn}}$ by $-21 C_A m_{\g}/(\pi^6 |x|^8)$ and cancels to $0$ in scheme $X$.
+\item \textbf{Named finite OPE $B(re_1)D_1(0) \to S(0)$ ($h = 4$):} Tree $-\frac{8}{\pi^2 r^5} S(0)$, $O(g^1) = 0$, $O(g^2)$ unit-channel index factor $-352$; simultaneous lift shift $+\frac{26}{9} C_A L$ cancels via $\frac{26}{9} + 0 + \frac{11}{18} - \frac{7}{2} = 0$; omitting $Z_4^{-1}$ leaves $-\frac{28 C_A L}{\pi^2 r^5} S(0)$.
+\item \textbf{Marked scalar ghost projection:} At $p^2 = q^2 = (p+q)^2 = 1$, $\langle \bar c(p)c(q)S_P\rangle_{\mathrm{1PI}} = -\frac{3}{2z} + 4 - \frac{4}{\sqrt{3}}\mathrm{Cl}_2(\frac{\pi}{3}) = -\frac{3}{2z} + 1.6560927613105411093984377\dots$, with $S_D - S_P$ shift $-1$.
+\item \textbf{Stress Ward cancellation, redundant derivative lift, and $(1+\epsilon)$ control:} $c_B = \frac{13}{6}C_A = -c_A$; redundant EOM mixing $(c_S - c_B)/3 = -\frac{11}{9}C_A$; projected derivative-lift shift $-\frac{11}{18}C_A L$ (from $-z/6$ free $D$-dimensional offset); $(1+\epsilon)S_P$ shift $+\frac{3}{2}C_A L$.
+\item \textbf{Two-loop three-overlapping-bubble quartic gluon sunset:} Zero-momentum bare pole $+\frac{63}{8z}$ cancels against the three bubble counterterms $-\frac{63}{8z}$, giving
+\[
+T_a(0) = \frac{L^2}{a}\left[-\frac{257}{48} - \frac{63}{8}(\ell - \log 3)\right] I,
+\qquad
+T_\infty(p) = L^2\left[2M\log\frac{p^2}{\bar{\mu}^2} - \frac{83}{48}P + \frac{3}{32}Q\right],
+\]
+with $M = \frac{1}{3}P - \frac{1}{48}Q$, \textbf{where $P_{\mu\nu} = p^2\delta_{\mu\nu}$ and $Q_{\mu\nu} = p_\mu p_\nu$} (normalized per unit quartic color norm $\frac{3}{2}C_A^2$; full $C_A^2$ coefficients multiply by $\frac{3}{2}$). Swapping outer $D$-trace order shifts $T_a(0)$ by $+\frac{25}{8} \neq 0$, and dropping one bubble leaves $+\frac{21}{8z} \neq 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Named conventional Landau-gauge $\MSbar$ benchmarks and scheme-$X$ conversions. Transfer of \id{YM-D16} \id{MatchedRun} remainders onto $(C^{\mathrm{inc},X}, O^{\mathrm{inc},X})$ remains conditional on open raw-reference identification $C^{\mathrm{inc}} = C^{\mathrm{sub}}$; separated observables cover $x_i \neq x_j$ (diagonal contacts excluded).}
+\label{tab:observables}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{tabularx}{\textwidth}{@{}L{2.30cm}L{1.35cm}Y L{2.25cm}Y L{2.90cm}@{}}
+\toprule
+\textbf{Observable} & \textbf{(1) Order} & \textbf{(2) Conventional $\MSbar$ Value} & \textbf{(3) Basis \& Mixing} & \textbf{(4) Landau $\MSbar \to X$} & \textbf{(7) Anchors} \\
+\midrule
+\textbf{1a.} $\langle \tr F^2(x)$ $\tr F^2(0)\rangle_{\mathrm{conn}}$ (Tree) & $k=0$: $g^0$ & $F_0(x) = \frac{48 m_{\g}}{\pi^4 |x|^8}$ & Weight-4 scalar $S$; $G_{BS}=0$ & $Z_4(0)=\mathrm{id}$, $g=g_X+O(g_X^3)$ & \id{check.py} S4, S7; \id{ExactBenchmarks} \\
+\textbf{1b.} $\langle \tr F^2(x)$ $\tr F^2(0)\rangle_{\mathrm{conn}}$ (1-Loop) & $k=1$: $g^2$ & $\gamma_{F^2}^{(1)} = -\beta_0 = -\frac{11}{3}C_A$; raw $S_D-S_P$ shift $-21\frac{C_A m_{\g}}{\pi^6|x|^8}$ & $\{S\}$ mod BRST \& EOM & $S_D=(1-\frac{7}{2}C_A L)S_P+\text{red.}$; $\Delta C^X=0$ & \id{check.py} S2, S3, S8; \id{ExactBenchmarks}; \id{SchemeXConv.} \\
+\textbf{2.} Finite OPE $B(re_1)D_1(0) \to S(0)$ ($h=4$) & $g^0$; $O(g)=0$; $g^2$ & Tree $-\frac{8}{\pi^2 r^5}S$; unit factor $-352$; raw lift shift $+\frac{26}{9}C_A L$ & $\{B, D_1\} \to \{1,S,B\}$; EOM mix $-\frac{11}{9}C_A$ & $\frac{26}{9}+0+\frac{11}{18}-\frac{7}{2}=0$; without $Z_4^{-1}$: $-28\neq 0$ & \id{check.py} S4, S8, S9; \id{ExactBenchmarks}; \id{SchemeXConv.} \\
+\textbf{3.} Marked ghost $\langle \bar c(p) c(q) S_P\rangle_{\mathrm{1PI}}$ & $k=1$: $g^2$ & $-\frac{3}{2z} + 4 - \frac{4}{\sqrt{3}}\mathrm{Cl}_2(\frac{\pi}{3})$; $S_D-S_P$ shift $-1$ & Off-shell 1PI ghost--scalar vertex & Minimal $1/z$ subtraction & \id{check.py} S5 (1{,}458 6D tests, 54-digit Clausen) \\
+\textbf{4.} Stress $B_{\mu\nu}$ Ward \& $D_1$ lift & $k=1$: $g^2$ & $c_B = \frac{13}{6}C_A = -c_A$; EOM mix $-\frac{11}{9}C_A$; lift $-\frac{11}{18}C_A L$ & Spin-2 $B_{\mu\nu}$ \& $D_1=\partial_1 S$ & Free $D$-dim offset $-z/6 \Rightarrow -\frac{11}{18}C_A L$, absorbed in $Z_5$ & \id{check.py} S3, S4; \id{ExactBenchmarks} \\
+\textbf{5.} $(1+\epsilon)S_P$ control & $k=1$: $g^2$ & Raw $\MSbar$ shift $+\frac{3}{2}C_A L$ & Rescaled $(1-z)S_P$ & Absorbed in $Z_4$ ($\Delta C^X=0$) & \id{check.py} S2, S9; \id{ExactBenchmarks} \\
+\textbf{6.} 2-Loop quartic gluon sunset & $k=2$: $g^4$ & $T_a(0)=\frac{L^2}{a}[-\frac{257}{48}-\frac{63}{8}(\ell-\log 3)]I$; $T_\infty(p)=L^2[2M\log\frac{p^2}{\bar\mu^2}-\frac{83}{48}P+\frac{3}{32}Q]$ ($P=p^2\delta, Q=pp$) & 3 overlapping 1-loop bubbles on 2 quartic vertices & Proper-time + 3-bubble CT \& $D$-dim FT Laurent derivation & \id{check.py} S6, S9, S10; \id{ExactBenchmarks} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Exact logical status and Lean~4.35.0 verification boundary across all components.}
+\label{tab:boundary}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\textwidth}{@{}L{2.55cm}L{3.55cm}Y@{}}
+\toprule
+\textbf{Component} & \textbf{Logical Status} & \textbf{Exact Lean~4.35.0 Scope vs.\ Analytic / Python Layer} \\
+\midrule
+Raw equality $C^{\mathrm{inc}} = C^{\mathrm{sub}}$ (\id{City.L0}) & \textbf{Withdrawn / Open} & Not claimed (\id{City.L0} applies $1-(1+u)e^{-u}$ to all of $\delta - kk/k^2$, unlike cut-off proper time in Section~\ref{sec:ref}). \\
+Theorem~\ref{thm:main1}(1) & \textbf{Unconditional} & \id{ForestBijection.lean} proves \id{graft_split}, \id{split_graft} (eq.~\eqref{eq:bijection}) and \id{IsBridge.inherited_by_subgraph}. Note: \id{sector_sum_bphz_identities} assumes \id{hPrep} as a hypothesis and proves only additivity; \id{bridge_counterterm_zero} assumes bridge-term and sewn-pole vanishing as hypotheses. \\
+Theorem~\ref{thm:main1}(2) & \textbf{Unconditional} (independent prescription only) & Proper-time Mellin continuation, eq.~\eqref{eq:bphz}, Symanzik 1PR vanishing, and $O(R^{-2}(\log R)^L)$ decay proved analytically in Sections~\ref{sec:mellin}--\ref{sec:forest}; 240 pseudographs checked in \id{check.py} S1. \\
+Theorem~\ref{thm:main2} & \textbf{Unconditional} (conventional $(C^{\mathrm{inc}}, O^{\mathrm{inc}})$ only) & \id{ExactBenchmarks.lean} checks \id{probes_harmonic_cancellation}; degree-1 \& 2 Maxwell forms and $G_4(0)=\mathrm{diag}(48,3)$ checked in \id{check.py} S7; Kelvin-inversion injectivity proved in Section~\ref{sec:probes}. \\
+Theorem~\ref{thm:main3}(1) & \textbf{Unconditional} & \id{SchemeXConversion.lean} proves \id{cauchy_op_inverse_unique}, \id{schemeX_correlation_invariant}, \id{schemeX_ope_invariant}, and \id{omitted_output_inverse_order2} \emph{given} formal series $(c, T)$. \\
+Theorem~\ref{thm:main3}(2) & \textbf{Conditional} on \id{Trill}, \id{Schema}, \id{comet} (+ raw-ref id.) & \texttt{YM/FVA2/\allowbreak Extras/\allowbreak Result.lean:\allowbreak installs} requires \id{Trill}, \id{Schema}, and \id{comet}, stated explicitly as unproved assumptions in Section~\ref{sec:lifts}. \\
+Theorem~\ref{thm:main3}(3) \& Theorem~\ref{thm:main4} & \textbf{Unconditional} & Rational identities checked in \id{ExactBenchmarks.lean}; first-principles Feynman contractions, 15-pairing $T_a(0)$, $D$-dim 4-gluon FT derivation of $T_\infty(p)$ ($P=p^2\delta, Q=pp$), 54-digit Clausen quadrature \& 6 controls run in \id{check.py} S2--S6, S9. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Independent Proper-Time Landau-Gauge Prescription}\label{sec:ref}
+
+We define conventional Landau-gauge $\MSbar$ perturbation theory from $S_{\mathrm{YM+gf}}[A,\bar c,c] = \int_{\R^D} (\frac{1}{4} F^a_{MN} F^a_{MN} + \bar c^a \partial_M D_M c^a)\,d^D x$ ($\partial_M A^a_M = 0$). For a connected graph $\Gamma = (V, E)$ with separated insertions $x_1,\dots,x_n \in \R^4 \subset \R^D$: (i)~represent propagators by $1/k^2 = \int_0^\infty e^{-t_e k^2}\,dt_e$ and $k_M k_N/k^4 = \int_0^\infty t_e k_M k_N e^{-t_e k^2}\,dt_e$; (ii)~perform the $L$-loop Gaussian momentum integrals to obtain Symanzik denominators $U_\Gamma(t)$ weighted by $\exp(-W_\Gamma(t; x))$; and (iii)~apply Zimmermann's 1PI minimal-subtraction forest formula $R(\Gamma) = \sum_{\cF \in \mathfrak{F}(\Gamma)} \prod_{\gamma \in \cF} (-\mathcal{T}_\gamma)\,\Gamma$ at $\bar{\mu}^2 = 4\pi e^{-\gamma_E}\mu^2$.
+
+Using the radial-gauge section $A_\mu(x_0+y) = \sum_{m\ge 0} \frac{1}{(m+2)m!} y^\alpha y^{\mu_1}\cdots y^{\mu_m}(D_{\mu_1}\cdots D_{\mu_m}F_{\alpha\mu})(x_0)$, restricting external curvature contractions to $\R^4$ gives $\cL_P$ ($S_P = \frac{1}{2} F^a_{\mu\nu} F^a_{\mu\nu}$), while summing over all $D$ indices gives $\cL_D$ ($S_D = \frac{1}{2} F^a_{MN} F^a_{MN}$). Projecting the first jet of $D_\rho S = \partial_\rho S$ onto the $O(3)$-symmetric trace-free space in $\R^4$ yields the exact free $D$-dimensional pairing offset (\id{check.py} Suite~4)
+\[
+\mathrm{offset}_\rho(x, D) = 16\, D(D-2)^3(D-4)\,x_\rho |x|^4 \cdot \frac{G_D(x)^2}{|x|^{10}},
+\qquad
+\frac{\mathrm{offset}_\rho}{\mathrm{unprojected}_\rho} = -\frac{z}{6} + O(z^2).
+\]
+
+\section{Proper-Time Sector Continuation and Infrared Cutoff Decay}\label{sec:mellin}
+
+\begin{proposition}[Proper-Time Sector Continuation and Infrared Decay]\label{prop:mellin}
+For every connected graph $\Gamma$ in the independent prescription of Section~\ref{sec:ref} at separated points $x_1,\dots,x_n \in \R^4$:
+\begin{enumerate}[leftmargin=*,nosep]
+\item In any deletion-hierarchy sector $H$ ($\lambda_{\gamma'} = u_{\gamma'}\lambda_\gamma$), $U_\Gamma(t) = (\prod_{\gamma \in H} \lambda_\gamma^{L(\gamma)})\,\widetilde{U}_H(u)$ with $\widetilde{U}_H(u) \ge 1$ on $[0,1]^{|E|-1}$, so integration by parts in $u_\gamma$ continues the sector integral meromorphically to $\C^{|H|}$ with simple poles only at $s_\gamma \in \Z_{\le 0}$; by Weyl's theorem for $O(h)$, every $O(D)$-covariant numerator contraction is a polynomial in $h = D - 4$.
+\item For $n \ge 2$, imposing a smooth upper proper-time cutoff $t_e \le R^2$ on the BPHZ-renormalized amplitude satisfies $|R_\chi(\Gamma; R) - R(\Gamma)| = O(R^{-2}(\log R)^{L(\Gamma)})$ as $R \to \infty$ (by Lowenstein--Speer power counting, since massless Landau-gauge self-energies satisfy $\Pi(k) = O(k^2\log k^2)$ as $k \to 0$).
+\end{enumerate}
+\end{proposition}
+
+\section{Pseudograph Deletion-Hierarchy Bijection and Analytic Forest Reduction}\label{sec:forest}
+
+In \id{lean/YMD8/ForestBijection.lean}, we construct explicit maps \id{splitHierarchy} and \id{graftHierarchy} on arbitrary finite connected pseudographs $G = (V, E)$ and prove that they are two-sided inverses (\id{graft_split}, \id{split_graft}), establishing~\eqref{eq:bijection}, together with bridge inheritance (\id{IsBridge.inherited_by_subgraph}). Analytically, when proper-time sector weights $w_H$ and pole operators $T_\gamma$ factorize across contracted subgraphs, bijection~\eqref{eq:bijection} yields
+\begin{equation}\label{eq:bphz}
+\sum_{H \in \cH(G)} \sum_{A \subset H} (-1)^{|A|} \Bigl(\prod_{\gamma \in A} T_\gamma\Bigr) w_H
+\;=\;
+\sum_{\cF \in \cD(G)} (-1)^{|\cF|} \Bigl(\prod_{\gamma \in \cF} T_\gamma\Bigr)
+\Bigl(\sum_{H_0 \in \cH(G/\cF)} w_{H_0}\Bigr),
+\end{equation}
+and if $\gamma$ has a bridge edge $e$, $U_\gamma(t) = U_{\gamma_1}(t^{(1)})U_{\gamma_2}(t^{(2)})$ is independent of $t_e$, so its 1PR overall pole vanishes analytically.
+
+\paragraph{Exact scope of abstract algebra lemmas in \id{ForestBijection.lean}.}
+In Lean, \id{sector_sum_bphz_identities} takes the prepared sum identity \id{hPrep : listSum (Hs.map B) = A_bar} \emph{as an explicit hypothesis} and proves only linear additivity of $-PP$ and $\mathrm{id} - PP$ over \id{listSum} (it does not derive~\eqref{eq:bphz} from amplitude factorization). Likewise, \id{bridge_counterterm_zero} takes \emph{as explicit hypotheses} that all bridge-containing terms vanish and that $PP$ of the complementary bridge-sewn product vanishes (it does not formalize Symanzik bridge factorization).
+
+\section{Harmonic Jet Positivity, Conventional Finite-Probe OPE, and Scheme-\texorpdfstring{$X$}{X}}\label{sec:probes}
+
+\begin{lemma}[Universal Harmonic Jet Identity]\label{lem:harmonic}
+For every homogeneous degree-$j$ closed and coclosed two-form $F$ on $\R^4$, $H(x) := x \wedge \iota_x F - \frac{1}{2}|x|^2 F$ satisfies $d(\iota_x F) = (j+2)F$ and $\Delta H = 0$ (\id{probes_harmonic_cancellation}).
+\end{lemma}
+
+\begin{proof}
+Cartan's formula for $E = x^\mu \partial_\mu$ gives $d(\iota_x F) = \mathcal{L}_E F - \iota_x(dF) = (j+2)F$. Componentwise, $\Delta(\frac{1}{2}|x|^2 F_{\alpha\beta}) = (2j+4)F_{\alpha\beta}$ and $\Delta(x_\alpha (\iota_x F)_\beta - x_\beta (\iota_x F)_\alpha) = 2(d(\iota_x F))_{\alpha\beta} = 2(j+2)F_{\alpha\beta}$ (since $\Delta(\iota_x F)_\beta = 2\partial_\mu F_{\mu\beta} = 0$), whose difference is $0$.
+\end{proof}
+
+By Lemma~\ref{lem:harmonic}, Kelvin inversion $x \mapsto x/|x|^2$, and free Maxwell reflection positivity, $G_w(0)$ is strictly positive definite for all $w \ge 0$ ($G_4(0) \propto \mathrm{diag}(48, 3)$ on $\{S, B\}$, \id{check.py} Suite~7). Inverting $G_{\le h}(0)$ on a finite full-rank set of separated probe configurations defines conventional Landau-gauge $\MSbar$ Mellin-residue OPE coefficients $O^{\mathrm{inc}}_{n,h,k}$ unconditionally, and determines the unique formal scheme-$X$ conversion $\Phi = (g(g_X), Z(g_X))$ (\id{cauchy_op_inverse_unique} in \id{SchemeXConversion.lean}) mapping $(C^{\mathrm{inc}}, O^{\mathrm{inc}}) \mapsto (C^{\mathrm{inc},X}, O^{\mathrm{inc},X})$ on separated points, proving Theorem~\ref{thm:main2}.
+
+\section{Formal Scheme-\texorpdfstring{$X$}{X} Lift-Change Algebra and Conditional Lift Invariance}\label{sec:lifts}
+
+Given formal series $c(g) = g + O(g^3)$ and $T_d(g) = \mathrm{id} + O(g^2)$ relating $(C', O')$ to $(C, O)$, setting $Z'_d := \mathrm{reparam}_\alpha(T_d^{-1}) \circ Z_d$ cancels $T_d$ and $T_d^{-1}$ on all $n$ input legs and the output leg $Z_{\le h}^{-1}$ to all orders (\id{schemeX_correlation_invariant}, \id{schemeX_ope_invariant} in \id{SchemeXConversion.lean}), with omitted-inverse order-2 error $-T_{h,2}\circ O_{n,h,0}$ (\id{omitted_output_inverse_order2}), proving Theorem~\ref{thm:main3}(1).
+
+In \id{YM/FVA2/Extras/Result.lean} (line~38), the upstream lemma \id{installs} requires three explicit hypotheses: \id{hc : Trill (pulseX G) U}, \id{hh : Schema false 0 d (gloss U)}, and \id{hp : comet d 0 M.bulk (gloss U) Y Q}. Because the upstream file does not establish \id{Schema} for alternative dimensional tensor definitions and we do not prove \id{Trill}, \id{Schema}, or \id{comet} (or raw reference identification) here, Theorem~\ref{thm:main3}(2) is stated explicitly as \emph{conditional} on those hypotheses. By contrast, one-loop ($k=1$) lift invariance (Theorem~\ref{thm:main3}(3)) is proved unconditionally from Feynman rules in Section~\ref{sec:benchmarks}.
+
+\section{Certified First-Principles One-Loop and Two-Loop Benchmarks}\label{sec:benchmarks}
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \textbf{Separated $\tr F^2$ two-point function, $\beta_0$, and $(1+\epsilon)S_P$ (\id{TRACE}, \id{EPSILON}).}
+For transverse gluons ($u = (p\cdot q)(e\cdot f)$, $v = (p\cdot f)(q\cdot e)$, $w = (p^2+q^2)(e\cdot f)$), the $D = 4 + h$ spherical slopes of $S_D - S_P$ across the four 1-loop topologies sum to $-7(u-v)-w$ (\id{check.py} Suite~2), giving $S_D = (1 - \frac{7}{2}C_A L)S_P + \text{red.}$ and raw $\langle SS\rangle_{\mathrm{conn}}$ shift $-21 C_A m_{\g}/(\pi^6 |x|^8)$ (cancelling in scheme $X$). At $h=0$, $S_P$ gives $c_S = -\frac{3}{2}C_A$; with $(r_{\mathrm{gluon}}, r_{\mathrm{ghost}}) = (\frac{25}{12}, \frac{1}{12})$ ($c_A = -\frac{13}{6}C_A$), $-\gamma_{F^2}^{(1)} = -(c_A + c_S) = \frac{11}{3}C_A = \beta_0$. Scaling $(1-z)S_P$ gives $+\frac{3}{2}C_A L$ (Control~3).
+
+\item \textbf{Stress Ward cancellation, derivative lift, and OPE $B(re_1)D_1(0) \to S(0)$ (\id{WARD}, \id{REDUNDANT}, \id{OUTPUT}).}
+Solving the $6\times 6$ transverse system for $B_H$ (\id{check.py} Suite~3) yields $c_B = \frac{13}{6}C_A = -c_A$ ($c_A + c_B = 0$) and redundant mixing $m_{\mathrm{red}} = (c_S - c_B)/3 = -\frac{11}{9}C_A$, combining with the $-z/6$ free $D$-dimensional derivative offset to give $\delta_{\mathrm{in}}(D_1) = -\frac{11}{18}C_A L$. Free axial contractions give tree OPE $-\frac{8}{\pi^2 r^5}S(0)$, $O(g^2)$ unit-channel index factor $-352$, and raw lift shift $\delta_{\mathrm{in}} - \delta_{\mathrm{out}} = -\frac{11}{18} - (-\frac{7}{2}) = +\frac{26}{9}C_A L$, cancelling in scheme $X$ via $\frac{26}{9} + 0 + \frac{11}{18} - \frac{7}{2} = 0$ (omitting $Z_4^{-1}$ leaves $-28 \neq 0$, Control~1; Suite~4).
+
+\item \textbf{Marked scalar ghost projection (\id{MARKED}).}
+At $p^2 = q^2 = (p+q)^2 = 1$, 1{,}458 six-dimensional transversality tests and 54-digit Gauss--Legendre quadrature (\id{check.py} Suite~5) certify $-\frac{3}{2z} + 4 - \frac{4}{\sqrt{3}}\mathrm{Cl}_2(\frac{\pi}{3}) = -\frac{3}{2z} + 1.6560927613105411093984377\dots$ ($6.29\times 10^{-26}$ 3-way agreement) and $S_D - S_P$ shift $-1$.
+
+\item \textbf{Two-loop three-overlapping-bubble quartic gluon sunset (\id{SUNSET}).}
+At zero momentum ($a = R^{-2}$), exact 15-pairing arithmetic over $\Q[x, y, D]$ (\id{check.py} Suite~6) gives $N_D(0,y) = \frac{1}{3}(D-1)^2(D+2)(3D-5)(1+y)$, $A(0) = \frac{21}{2}$, $A'(0) = \frac{121}{8} + \frac{21}{2}\log 2$, $B_0 = \frac{43}{72} + \frac{21}{2}(\log 2 - \log 3)$, pole cancellation $+\frac{63}{8z} - \frac{63}{8z} = 0$, and $T_a(0) = \frac{L^2}{a}[-\frac{257}{48} - \frac{63}{8}(\ell - \log 3)]I$, matching position space ($H_0^{\mathrm{rat}} = -\frac{143}{48}$).
+
+At nonzero momentum $p \neq 0$ ($R = \infty$), in position space $D_{ab}(x) = \frac{\Gamma(D/2-1)}{8\pi^{D/2}}(x^2)^{1-D/2} H_{ab}(x)$ with $H_{ab}(x) = \delta_{ab} + (D-2)x_a x_b/x^2$. Contracting two Yang--Mills 4-gluon vertices across $H^{\otimes 3}$ with symmetry factor $\frac{1}{3!} = \frac{1}{6}$ and dividing by the quartic color norm $\frac{3}{2}C_A^2$ gives $A_{\mathrm{norm}}(D)\delta_{\mu\nu} + B_{\mathrm{norm}}(D)x_\mu x_\nu/x^2$ with $A_{\mathrm{norm}}(D) = D^2 - D - 1 = 11 + 14z + 4z^2$ and $B_{\mathrm{norm}}(D) = -(D - 2) = -2 - 2z$ (computed directly from the 4-gluon tensor across $D \in \{4..8\}$ and non-axial $x$ in \id{check.py} Suite~6; $(4A_{\mathrm{norm}}(4)+B_{\mathrm{norm}}(4))/4 = \frac{21}{2} = A(0)$). Fourier-transforming to momentum $p$ at $D = 4 + 2z$ ($\lambda = 3 + 3z$, loop-measure factor $\frac{(16\pi^2)^2}{8^3} = \frac{1}{2}$) uses $-\partial_{p_\mu}\partial_{p_\nu}[(p^2)^{2+2z}] = -[2(2+2z)(p^2\delta_{\mu\nu}) + 4(2+2z)(1+2z)(p_\mu p_\nu)](p^2)^{2z}$, fixing the tensor basis
+\[
+P_{\mu\nu} := p^2 \delta_{\mu\nu}, \qquad Q_{\mu\nu} := p_\mu p_\nu.
+\]
+Expanding $\frac{[\Gamma(1+z)]^3\Gamma(-1-2z)}{\Gamma(3+3z)}e^{2\gamma_E z} = \frac{1}{4z}(1 - \frac{13}{2}z + O(z^2))$ and $\frac{[\Gamma(1+z)]^3\Gamma(-2-2z)}{\Gamma(4+3z)}e^{2\gamma_E z} = -\frac{1}{24z}(1 - \frac{17}{2}z + O(z^2))$ (while 1-loop 2-edge bubble counterterms multiply massless tadpoles $\int d^D q_3\, D(q_3) = 0$ at $R = \infty$) yields
+\[
+T_\infty(p) = L^2\left[2M\log\frac{p^2}{\bar{\mu}^2} - \frac{83}{48}P + \frac{3}{32}Q\right],
+\qquad
+M = \frac{1}{3}P - \frac{1}{48}Q,
+\qquad
+P_{\mu\nu} = p^2\delta_{\mu\nu},\quad Q_{\mu\nu} = p_\mu p_\nu
+\]
+(and $\frac{3}{2}$ times these coefficients in full $C_A^2$-normalized Yang--Mills).
+\end{enumerate}
+
+\section{Reproducibility}
+
+Run \id{python3 -I -B check.py} (Suites~1--9, pure Python~3 stdlib) and \id{./check_lean.sh} (Lean~4.35.0, \id{warningAsError = true}, zero external deps, 29 \texttt{\#print axioms} checks, zero \id{sorry}).
+
+\begin{thebibliography}{7}
+\raggedright
+\bibitem{Nov26} Yang--Mills group, \emph{OpenAI-YM-20261104} (Lean 4.32.0 perturbative Yang--Mills submission), pinned commit \id{c1bb5a5566b2bad9d593980d470439f815895317} (4 November 2026).
+\bibitem{Rev26} Yang--Mills group, \emph{Working assessment and formal conversion check modules}, 25 November 2026 working assessment, pinned revision \id{923ac56b962c3981c9068f0b47ef47eb6ae3e9d7}.
+\bibitem{FHH16} M.~B.~Fr\"ob, J.~Holland, and S.~Hollands, \emph{All-order bounds for correlation functions of gauge-invariant operators in Yang--Mills theory}, J.\ Math.\ Phys.\ \textbf{57} (2016), 122301.
+\bibitem{Speer69} E.~R.~Speer, \emph{Generalized Feynman Amplitudes}, Annals of Mathematics Studies \textbf{62}, Princeton University Press (1969).
+\bibitem{BM77} P.~Breitenlohner and D.~Maison, \emph{Dimensional renormalization and the action principle}, Commun.\ Math.\ Phys.\ \textbf{52} (1977), 11--38.
+\bibitem{Collins84} J.~C.~Collins, \emph{Renormalization}, Cambridge University Press (1984).
+\bibitem{OPC141} OpenPhysics Commons \id{PC-141} Yang--Mills roadmap (\id{YM-D8}, \id{YM-D12}, \id{YM-D15}, \id{YM-D16}) and prior partial Layer-D results (\texttt{\#4998}, \texttt{\#4435}, \texttt{\#4275}, \texttt{\#4807}).
+\end{thebibliography}
+
+\end{document}
